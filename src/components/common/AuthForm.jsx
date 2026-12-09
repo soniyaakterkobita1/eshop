@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { FiEye, FiEyeOff, FiCheck } from 'react-icons/fi'
 import { FcGoogle } from 'react-icons/fc'
-import { FaTwitter, FaFacebookF } from 'react-icons/fa'
+import { FaGoogle, FaTwitter, FaFacebookF } from 'react-icons/fa'
 import { toast } from 'react-toastify'
 
 const field = "w-full bg-white rounded-[10px] px-6 py-5 text-base outline-none border border-transparent focus:border-brand"
@@ -70,9 +70,6 @@ const AuthForm = ({mode}) => {
               </div>
               {errors.username && <p className='text-brand text-xs mt-2'>{errors.username}</p>}
             </div>
-            <div className='bg-white border border-line rounded-[10px] px-5 py-5 flex items-center gap-4 text-ink/60'>
-              <input type='checkbox' className='w-5 h-5'/> I'm not a robot
-            </div>
             <div className='flex flex-col gap-4'>
               <div className='flex gap-4'>
                 <Switch on={news} onClick={() => setNews(!news)}/>
@@ -100,9 +97,17 @@ const AuthForm = ({mode}) => {
       </div>
 
       <div className='grid grid-cols-3 gap-4'>
-        {[FcGoogle, FaTwitter, FaFacebookF].map((Icon, index) => (
-          <button key={index} className='bg-white rounded-[10px] py-5 flex items-center justify-center text-2xl hover:shadow-md transition-all duration-300 cursor-pointer'><Icon/></button>
-        ))}
+
+        <button className='group bg-white rounded-[10px] py-5 flex items-center justify-center text-2xl cursor-pointer'>
+          <FaGoogle className='group-hover:hidden'/>
+          <FcGoogle className='hidden group-hover:block'/>
+        </button>
+        <button className='bg-white rounded-[10px] py-5 flex items-center justify-center text-2xl cursor-pointer transition-colors duration-[30ms] hover:text-[#1DA1F2]'>
+          <FaTwitter/>
+        </button>
+        <button className='bg-white rounded-[10px] py-5 flex items-center justify-center text-2xl cursor-pointer transition-colors duration-[30ms] hover:text-[#1877F2]'>
+          <FaFacebookF/>
+        </button>
       </div>
     </div>
   )

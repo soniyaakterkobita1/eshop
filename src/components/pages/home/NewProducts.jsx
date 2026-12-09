@@ -13,7 +13,7 @@ const NewProducts = () => {
       <Container>
         <SectionHeading title='New Products'>
           <div className='flex items-center gap-2 text-sm'>
-            <span>Sorting:</span>
+            <span>Sort by</span>
             <select className='text-brand font-bold bg-transparent outline-none cursor-pointer'>
               <option>All Categories</option>
               {CategoryData.map((item, index) => <option key={index}>{item}</option>)}

@@ -1,15 +1,17 @@
 import React from 'react'
 import Container from '../../common/Container'
+import { SamsungLogo, OpenAILogo, AmazonLogo, TencentLogo, SpotifyLogo } from '../../common/BrandLogos'
 
-const brands = ['SAMSUNG', 'OpenAI', 'amazon', 'Tencent 腾讯', 'Spotify']
+const brands = [SamsungLogo, OpenAILogo, AmazonLogo, TencentLogo, SpotifyLogo]
 
 const Brands = () => {
   return (
     <section className='py-8'>
       <Container>
-        <div className='flex flex-wrap items-center justify-center md:justify-between gap-x-10 gap-y-6'>
-          {brands.map((item) => (
-            <span key={item} className='font-poppins font-bold text-xl md:text-2xl text-ink/70'>{item}</span>
+      
+        <div className='flex flex-wrap items-center justify-center lg:justify-between gap-x-10 gap-y-8'>
+          {brands.map((Logo, index) => (
+            <Logo key={index} className='max-w-full' />
           ))}
         </div>
       </Container>

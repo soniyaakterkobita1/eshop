@@ -13,6 +13,8 @@ import BlogIndex from "./pages/blog/BlogIndex";
 import BlogDetailsIndex from "./pages/blogdetails/BlogDetailsIndex";
 import AccountIndex from "./pages/account/AccountIndex";
 import ShopBarIndex from "./pages/shopbar/ShopBarIndex";
+import PrivacyIndex from "./pages/privacy/PrivacyIndex";
+import TermsIndex from "./pages/terms/TermsIndex";
 
 
 const routes = createRoutesFromElements(
@@ -30,6 +32,8 @@ const routes = createRoutesFromElements(
       <Route path='/login' element={<LoginIndex/>}/>
       <Route path='/registration' element={<Registration/>}/>
       <Route path='/contacts' element={<ContactIndex/>}/>
+      <Route path='/privacy-policy' element={<PrivacyIndex/>}/>
+      <Route path='/terms-and-conditions' element={<TermsIndex/>}/>
     </Route>
       <Route path='*' element={<ErrorIndex/>} />
   </Route>

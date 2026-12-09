@@ -6,9 +6,12 @@ import { IoSearch } from "react-icons/io5";
 import { FiShoppingCart, FiUser, FiPhone, FiMapPin } from "react-icons/fi";
 import { FaFacebookF, FaTwitter, FaInstagram, FaAngleDown } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
-import { NavData, NavRightData, CategoryData, TopBarData, profileDropdownData } from '../../dummyData/NavData'
+import { NavData, NavRightData, CategoryData, TopBarData, profileDropdownData, LanguageData, CurrencyData, ProductMenuData } from '../../dummyData/NavData'
+import { ProductData } from '../../dummyData/ProductData'
+import TopDropdown from '../common/TopDropdown'
 import useOutsideClick from '../../hooks/useOutsideClick'
 import { ToastContainer } from 'react-toastify'
+
 
 const Navber = () => {
   const [showCategory, setShowCategory] = useState(false)
@@ -16,32 +19,37 @@ const Navber = () => {
   const [showProfile, setShowProfile] = useState(false)
   const categoryRef = useRef(null)
   const profileRef = useRef(null)
+  const [showProducts, setShowProducts] = useState(false)
+  const [showMobileProducts, setShowMobileProducts] = useState(false)
+  const productsRef = useRef(null)
+
 
   useOutsideClick(categoryRef, () => setShowCategory(false))
   useOutsideClick(profileRef, () => setShowProfile(false))
+  useOutsideClick(productsRef, () => setShowProducts(false))
 
-  const barLink = "text-white font-bold text-base transition-all duration-300 hover:opacity-75"
+  const barLink = "text-white font-bold text-base"
 
   return (
     <header>
       <ToastContainer/>
 
-      
-      <div className='group bg-white transition-all duration-500 hover:bg-brand'>
+     
+      <div className='relative z-30 bg-white'>
 
-        <div className='hidden lg:block border-b border-ink/25 group-hover:border-white/40 transition-all duration-500'>
+        <div className='hidden lg:block border-b border-ink/25'>
           <Container>
-            <div className='flex items-center justify-between h-12 text-sm group-hover:text-white transition-all duration-500'>
+            <div className='flex items-center justify-between h-12 text-sm'>
               <div className='flex items-center gap-4'>
                 <div className='flex items-center gap-2'><FiMapPin /> {TopBarData.address}</div>
-                <span className='h-8 w-px bg-ink/25 group-hover:bg-white/40'></span>
+                <span className='h-8 w-px bg-ink/25'></span>
                 <div className='flex items-center gap-2'><FiPhone /> {TopBarData.phone}</div>
               </div>
               <div className='flex items-center gap-4'>
-                <span className='flex items-center gap-1 cursor-pointer'>USD <FaAngleDown /></span>
-                <span className='h-8 w-px bg-ink/25 group-hover:bg-white/40'></span>
-                <span className='flex items-center gap-1 cursor-pointer'>🇬🇧 English <FaAngleDown /></span>
-                <span className='h-8 w-px bg-ink/25 group-hover:bg-white/40'></span>
+                <TopDropdown items={CurrencyData} />
+                <span className='h-8 w-px bg-ink/25'></span>
+                <TopDropdown items={LanguageData} showFlag />
+                <span className='h-8 w-px bg-ink/25'></span>
                 <div className='flex items-center gap-4'>
                   <FaFacebookF className='cursor-pointer'/>
                   <FaTwitter className='cursor-pointer'/>
@@ -53,9 +61,9 @@ const Navber = () => {
         </div>
 
         <Container>
-          <div className='flex items-center justify-between gap-4 py-5 lg:py-10 group-hover:text-white transition-all duration-500'>
+          <div className='flex items-center justify-between gap-4 py-5 lg:py-10'>
             <NavLink to="/" className='font-poppins font-bold text-2xl lg:text-[32px] leading-10'>
-              e-shop<span className='text-brand group-hover:text-white transition-all duration-500'>.</span>
+              e-shop<span className='text-brand'>.</span>
             </NavLink>
 
             <div className='hidden lg:flex items-center gap-12'>
@@ -67,11 +75,11 @@ const Navber = () => {
               <NavLink to='/cart' className='flex items-center gap-3'>
                 <div className='relative'>
                   <FiShoppingCart className='text-[28px]'/>
-                  <span className='absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-brand group-hover:bg-white'></span>
+                  <span className='absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-brand'></span>
                 </div>
                 <div className='text-base leading-6'><p>Cart</p><p className='font-bold'>$ 150,00</p></div>
               </NavLink>
-              <span className='h-8 w-px bg-ink/50 group-hover:bg-white/60'></span>
+              <span className='h-8 w-px bg-ink/50'></span>
               <div ref={profileRef} className='relative'>
                 <div onClick={() => setShowProfile(!showProfile)} className='flex items-center gap-3 cursor-pointer'>
                   <FiUser className='text-[28px]'/>
@@ -81,7 +89,7 @@ const Navber = () => {
                   <div className='absolute right-0 top-full mt-4 w-40 bg-white text-ink shadow-xl rounded-[10px] z-30 overflow-hidden'>
                     {profileDropdownData.map((item) => (
                       <NavLink key={item.id} to={item.url} onClick={() => setShowProfile(false)}
-                        className='block px-5 py-3 text-sm border-b last:border-b-0 border-line hover:text-brand'>{item.label}</NavLink>
+                        className='block px-5 py-3 text-sm border-b last:border-b-0 border-line'>{item.label}</NavLink>
                     ))}
                   </div>
                 )}
@@ -105,6 +113,7 @@ const Navber = () => {
           <IoSearch className='absolute right-5 top-1/2 -translate-y-1/2'/>
         </div>
       </div>
+
       <div className='bg-brand relative z-20'>
         <Container>
           <div className='hidden lg:flex items-center justify-between h-18'>
@@ -117,14 +126,38 @@ const Navber = () => {
                   <ul className='absolute left-0 top-full mt-6 w-72 bg-white text-ink shadow-xl rounded-[10px] overflow-hidden'>
                     {CategoryData.map((item, index) => (
                       <li key={index}>
-                        <NavLink to='/shop' onClick={() => setShowCategory(false)} className='block px-5 py-3 text-sm border-b last:border-b-0 border-line hover:text-brand'>{item}</NavLink>
+                        <NavLink to='/shop' onClick={() => setShowCategory(false)} className='block px-5 py-3 text-sm border-b last:border-b-0 border-line'>{item}</NavLink>
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-              {NavData.map((item) => (
-                <NavLink key={item.id} to={item.url} className={barLink}>{item.label}</NavLink>
+               {NavData.map((item) => (
+                item.label === 'Products' ? (
+                  <div key={item.id} ref={productsRef} className='relative'>
+                    <button onClick={() => setShowProducts(!showProducts)} className={`${barLink} flex items-center gap-2 cursor-pointer`}>
+                      Products <FaAngleDown className={`text-xs transition-all duration-300 ${showProducts ? 'rotate-180' : ''}`}/>
+                    </button>
+                    {showProducts && (
+                      <div className='absolute left-0 top-full mt-6 w-[560px] bg-white text-ink shadow-xl rounded-[10px] p-6 grid grid-cols-2 gap-8'>
+                        <div>
+                          <h4 className='font-poppins font-semibold text-sm mb-3'>Shop</h4>
+                          {ProductMenuData.map((menu) => (
+                            <NavLink key={menu.id} to={menu.url} onClick={() => setShowProducts(false)} className='block text-sm py-2'>{menu.label}</NavLink>
+                          ))}
+                        </div>
+                        <div>
+                          <h4 className='font-poppins font-semibold text-sm mb-3'>Popular Products</h4>
+                          {ProductData.slice(0, 5).map((product) => (
+                            <NavLink key={product.id} to={`/product/${product.id}`} onClick={() => setShowProducts(false)} className='block text-sm py-2 truncate'>{product.title}</NavLink>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <NavLink key={item.id} to={item.url} className={barLink}>{item.label}</NavLink>
+                )
               ))}
             </div>
             <div className='flex items-center gap-12'>
@@ -136,8 +169,23 @@ const Navber = () => {
 
           {showMobileMenu && (
             <div className='lg:hidden py-4 flex flex-col gap-4'>
-              {[{ id: 0, label: 'Home', url: '/' }, ...NavData, ...NavRightData].map((item) => (
-                <NavLink key={item.id + item.label} to={item.url} onClick={() => setShowMobileMenu(false)} className={barLink}>{item.label}</NavLink>
+                            {[{ id: 0, label: 'Home', url: '/' }, ...NavData, ...NavRightData].map((item) => (
+                item.label === 'Products' ? (
+                  <div key={item.id + item.label}>
+                    <button onClick={() => setShowMobileProducts(!showMobileProducts)} className={`${barLink} flex items-center gap-2 cursor-pointer`}>
+                      Products <FaAngleDown className={`text-xs transition-all duration-300 ${showMobileProducts ? 'rotate-180' : ''}`}/>
+                    </button>
+                    {showMobileProducts && (
+                      <div className='mt-3 ml-4 flex flex-col gap-3'>
+                        {ProductMenuData.map((menu) => (
+                          <NavLink key={menu.id} to={menu.url} onClick={() => setShowMobileMenu(false)} className='text-white text-sm'>{menu.label}</NavLink>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <NavLink key={item.id + item.label} to={item.url} onClick={() => setShowMobileMenu(false)} className={barLink}>{item.label}</NavLink>
+                )
               ))}
             </div>
           )}

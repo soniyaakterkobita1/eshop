@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { useParams, NavLink } from 'react-router-dom'
-import { FiMaximize2, FiTruck, FiShield, FiRotateCcw, FiShoppingCart, FiMinus, FiPlus } from 'react-icons/fi'
+import { useParams, NavLink, useNavigate } from 'react-router-dom'
+import { FiMaximize2, FiShoppingCart, FiMinus, FiPlus } from 'react-icons/fi'
+import { SecurityIcon, DeliveryIcon, ReturnIcon } from '../../components/common/FigmaIcons'
 import Container from '../../components/common/Container'
 import ShopBreadCrumb from '../../components/common/ShopBreadCrumb'
 import Image from '../../components/common/Image'
@@ -31,6 +32,7 @@ const specs = [
 
 const ProductDetailsIndex = () => {
   const { id } = useParams()
+  const navigate = useNavigate()
   const product = ProductData.find((item) => item.id === Number(id)) || ProductData[2]
 
   const [variant, setVariant] = useState('Space Gray')
@@ -50,7 +52,7 @@ const ProductDetailsIndex = () => {
           <ShopBreadCrumb items={[{label:'Home', url:'/'}, {label:'Computers & Tablets', url:'/shop'}, {label: product.category, url:'/shop'}, {label: product.title}]}/>
 
           <div className='mt-8 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14'>
-            {/* ছবি */}
+         
             <div>
               <div className='relative'>
                 <Image name={product.image} alt={product.title} className='w-full aspect-[1.35/1] object-cover rounded-[10px]'/>
@@ -65,7 +67,6 @@ const ProductDetailsIndex = () => {
               </div>
             </div>
 
-            {/* তথ্য */}
             <div>
               <Rating rating={5} count={142}/>
               <h1 className='mt-4 font-poppins font-semibold text-2xl md:text-[32px] leading-tight pb-5 border-b border-ink/20'>{product.title}</h1>
@@ -93,11 +94,10 @@ const ProductDetailsIndex = () => {
             </div>
           </div>
 
-          {/* Guarantee + Quantity */}
           <div className='mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center'>
             <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs'>
-              {[[FiTruck, 'Free Shipping', 'Worldwide available'], [FiShield, '100% Guaranteed', 'Receive product first'], [FiRotateCcw, 'Return Available', 'See return policy']].map(([Icon, t, s]) => (
-                <div key={t} className='flex items-center gap-3'><Icon className='text-3xl shrink-0'/><div><p className='font-bold font-poppins'>{t}</p><p>{s}</p></div></div>
+              {[[DeliveryIcon, 'Free Shipping', 'Worldwide available'], [SecurityIcon, '100% Guaranteed', 'Receive product first'], [ReturnIcon, 'Return Available', 'See return policy']].map(([Icon, t, s]) => (
+                <div key={t} className='flex items-center gap-3'><Icon className=' shrink-0'/><div><p className='font-bold font-poppins'>{t}</p><p>{s}</p></div></div>
               ))}
             </div>
             <div className='flex items-center gap-4 sm:gap-8 lg:justify-end'>
@@ -107,11 +107,11 @@ const ProductDetailsIndex = () => {
                 <button onClick={() => setQty(qty + 1)} className='w-9 h-9 rounded-full bg-soft flex items-center justify-center cursor-pointer'><FiPlus/></button>
               </div>
               <PrimaryButton label='Buy Now' url='/checkout' className='!text-base !px-8 !py-3.5'/>
-              <button onClick={() => toast.success('Added to cart!')} className='w-14 h-14 rounded-[10px] border border-brand text-brand flex items-center justify-center text-xl hover:bg-brand hover:text-white transition-all duration-300 cursor-pointer'><FiShoppingCart/></button>
+              <button onClick={() => { toast.success('Added to cart!'); navigate('/cart') }} className='w-14 h-14 rounded-[10px] border border-brand text-brand flex items-center justify-center text-xl hover:bg-brand hover:text-white transition-all duration-300 cursor-pointer'><FiShoppingCart/></button>
             </div>
           </div>
 
-          {/* ট্যাব */}
+      
           <div className='mt-14 flex gap-8 md:gap-10 overflow-x-auto'>
             {['Description', 'Specification', 'Return', 'Reviews'].map((item) => (
               <button key={item} onClick={() => setTab(item)}
